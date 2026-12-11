@@ -8,6 +8,12 @@ body.sheet-open{overflow:hidden}
 .site-head{padding-top:clamp(.8rem,3vw,2rem)}
 .home-link{display:inline-flex;align-items:center;gap:.36rem;min-height:44px;color:inherit;font-weight:700;text-decoration:none}
 .home-link:hover,.footer a:hover{text-decoration:underline}
+.home-link.back-sticker{border:2px solid var(--ink);border-radius:.65rem;background:#fff;padding:0 .8rem;box-shadow:3px 3px 0 var(--ink)}
+.home-link.back-sticker:hover{text-decoration:none}
+@media(hover:hover) and (pointer:fine){
+  .home-link.back-sticker:hover{box-shadow:2px 2px 0 var(--ink)}
+}
+.home-link.back-sticker:active{box-shadow:1px 1px 0 var(--ink),inset 2px 2px 0 #0002}
 h1,h2,p,figure{margin:0}
 h1{font-family:"Archivo Black",Impact,sans-serif;font-size:clamp(4.2rem,17vw,9rem);letter-spacing:-.085em;line-height:.94;text-transform:uppercase;font-style:oblique 9deg;margin:.12em 0 .09em}
 .catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.1rem,3vw,2.6rem);align-items:start}

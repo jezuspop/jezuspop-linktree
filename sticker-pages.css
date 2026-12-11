@@ -2,19 +2,19 @@
 .sticker-page main{padding:clamp(.8rem,2.2vw,1.5rem) 0 3rem}
 .sticker-page .home-link{border:2px solid var(--ink);border-radius:.65rem;background:#fff;padding:0 .8rem;box-shadow:3px 3px 0 var(--ink)}
 .sticker-page .home-link:hover{text-decoration:none}
-.sticker-panel,.stream-sticker{background:#fff;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink)}
+.sticker-panel{background:#fff;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink)}
 .sticker-panel{position:relative;max-width:44rem;border-radius:1.6rem 1.6rem 1.6rem .85rem;padding:clamp(1.35rem,5vw,3.1rem);margin:0 8px 18px 0}
 .sticker-panel::after{content:"";position:absolute;left:clamp(1.65rem,6vw,3.4rem);bottom:-12px;width:19px;height:19px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:skewY(-8deg) rotate(45deg);box-shadow:4px 3px 0 var(--ink)}
 .sticker-panel p{max-width:35ch;font-size:clamp(1.15rem,4.8vw,2rem);font-weight:700;line-height:1.35;letter-spacing:-.028em;position:relative;z-index:1}
-.stream-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;max-width:49rem;padding-right:8px}
-.stream-sticker{display:grid;place-items:center;min-height:clamp(6rem,12vw,8rem);padding:1rem 2.5rem 1rem 1.25rem;border-radius:1.25rem;position:relative;text-decoration:none;color:inherit;touch-action:manipulation}
-.stream-sticker img{display:block;width:min(100%,10.5rem);height:auto}
-.stream-sticker span{position:absolute;right:.85rem;top:.65rem;font-size:1.15rem;font-weight:700}
+.stream-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,4vw,2.2rem);max-width:38rem;padding:.35rem .2rem .75rem}
+.stream-sticker{display:block;position:relative;text-decoration:none;color:inherit;touch-action:manipulation;min-width:0}
+.stream-sticker img{display:block;width:100%;height:auto;pointer-events:none}
+.apple-sticker img{transform:rotate(-7deg)}
+.stream-sticker span{position:absolute;z-index:1;right:0;top:0;display:grid;place-items:center;width:clamp(1.65rem,6vw,2.15rem);aspect-ratio:1;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:50%;font-size:1.1rem;font-weight:700;line-height:1;box-shadow:2px 2px 0 var(--ink)}
+.stream-sticker:focus-visible{outline:3px dashed var(--ink);outline-offset:3px;border-radius:1rem}
 @media(hover:hover) and (pointer:fine){
   .sticker-page .home-link:hover{box-shadow:2px 2px 0 var(--ink)}
-  .stream-sticker:hover{box-shadow:5px 5px 0 var(--ink)}
+  .stream-sticker:hover span{box-shadow:1px 1px 0 var(--ink)}
 }
-.sticker-page .home-link:active,.stream-sticker:active{box-shadow:1px 1px 0 var(--ink),inset 2px 2px 0 #0002}
-@media(max-width:720px){
-  .stream-grid{grid-template-columns:1fr;gap:1.05rem}
-}
+.sticker-page .home-link:active{box-shadow:1px 1px 0 var(--ink),inset 2px 2px 0 #0002}
+.stream-sticker:active img{translate:2px 2px}
