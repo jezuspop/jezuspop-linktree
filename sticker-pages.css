@@ -1,8 +1,5 @@
 /* Companion pages share the typography, pink canvas and page entry with Merch. */
-.sticker-content > h1{margin-inline:auto}
 .sticker-content-body{padding:clamp(.8rem,2.2vw,1.5rem) 0 3rem}
-.sticker-page .home-link{border:2px solid var(--ink);border-radius:.65rem;background:#fff;padding:0 .8rem;box-shadow:3px 3px 0 var(--ink)}
-.sticker-page .home-link:hover{text-decoration:none}
 .sticker-panel{background:#fff;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink)}
 .sticker-panel{position:relative;max-width:44rem;border-radius:1.6rem 1.6rem 1.6rem .85rem;padding:clamp(1.35rem,5vw,3.1rem);margin:0 8px 18px 0}
 .sticker-panel::after{content:"";position:absolute;left:clamp(1.65rem,6vw,3.4rem);bottom:-12px;width:19px;height:19px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:skewY(-8deg) rotate(45deg);box-shadow:4px 3px 0 var(--ink)}
@@ -12,21 +9,16 @@
 .stream-sticker img{grid-area:1/1;display:block;width:100%;height:auto;pointer-events:none}
 .apple-sticker img{transform:rotate(-7deg)}
 .stream-sticker:focus-visible{outline:3px dashed var(--ink);outline-offset:3px;border-radius:1rem}
-@media(hover:hover) and (pointer:fine){
-  .sticker-page .home-link:hover{box-shadow:2px 2px 0 var(--ink)}
-}
-.sticker-page .home-link:active{box-shadow:1px 1px 0 var(--ink),inset 2px 2px 0 #0002}
 .stream-sticker .sticker-pressed{opacity:0}
 .stream-sticker:active img:not(.sticker-pressed){opacity:0}
 .stream-sticker:active .sticker-pressed{opacity:1}
 
 @media(max-width:600px){
   .sticker-page .page-enter{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
-  .sticker-content > h1{text-align:center}
-  .sticker-content-body{padding:1rem 0 1.5rem}
-  .about-page .sticker-content{margin-block:auto;padding:1.5rem 0 3rem}
+  .sticker-content{flex:1;display:grid;align-items:center}
+  .sticker-content-body{padding:.7rem 0 2rem}
   .about-page .sticker-panel{width:calc(100% - 12px);margin:0 auto 18px;padding:clamp(1.35rem,6.5vw,2.1rem)}
   .about-page .sticker-panel p{font-size:clamp(1.2rem,5.5vw,1.75rem)}
-  .music-page .sticker-content{margin-block:auto;padding:clamp(1.1rem,4svh,2.15rem) 0 1rem}
+  .music-page .sticker-content-body{padding-bottom:clamp(1.8rem,7svh,4.5rem)}
   .music-page .stream-grid{width:min(75vw,15.5rem);width:min(75vw,15.5rem,max(11rem,31svh));grid-template-columns:minmax(0,1fr);gap:.4rem;margin-inline:auto;padding:0}
 }
