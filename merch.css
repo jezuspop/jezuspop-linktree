@@ -1,4 +1,4 @@
-:root{--pink:#ff6b81;--ink:#111;--paper:#fff7e9;--duration:230ms;color-scheme:light;font-family:"Space Grotesk",system-ui,sans-serif}
+:root{--pink:#ff6b81;--ink:#111;--paper:#fff7e9;--duration:155ms;color-scheme:light;font-family:"Space Grotesk",system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--pink);color:var(--ink)}
 body.sheet-open{overflow:hidden}
@@ -29,8 +29,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:3px;b
 .footer a{color:inherit;text-underline-offset:.2em}
 #art-sheet{max-width:none;max-height:none;margin:auto 0 0;width:100%;padding:0;border:0;background:transparent;overflow:visible;color:var(--ink)}
 #art-sheet::backdrop{background:#140b10a8}
-.sheet{background:#fffaf4;border:2px solid var(--ink);border-radius:1.35rem 1.35rem 0 0;width:min(100%,560px);margin-inline:auto;padding:1rem 1rem max(1.1rem,env(safe-area-inset-bottom));max-height:92dvh;overflow:auto;overscroll-behavior:contain;transform:translateY(105%);transition:transform var(--duration) cubic-bezier(.2,.8,.25,1)}
-#art-sheet.is-visible .sheet{transform:translateY(0)}
+.sheet{background:#fffaf4;border:2px solid var(--ink);border-radius:1.35rem 1.35rem 0 0;width:min(100%,560px);margin-inline:auto;padding:1rem 1rem max(1.1rem,env(safe-area-inset-bottom));max-height:92dvh;overflow:auto;overscroll-behavior:contain;transform:none}
+#art-sheet[open] .sheet{animation:sheet-in var(--duration) cubic-bezier(.2,.8,.25,1) both}
+#art-sheet.is-closing .sheet{animation:sheet-out 130ms ease-in both}
+@keyframes sheet-in{from{transform:translateY(103%)}to{transform:translateY(0)}}
+@keyframes sheet-out{from{transform:translateY(0)}to{transform:translateY(103%)}}
 .sheet-head{display:flex;justify-content:space-between;align-items:center;gap:.7rem;margin-bottom:.9rem}
 .sheet h2{font-size:clamp(1.24rem,4.6vw,1.8rem)}
 .close{display:grid;place-items:center;min-width:44px;min-height:44px;flex-shrink:0;background:transparent;font:1.7rem/1 system-ui,sans-serif}
@@ -49,4 +52,4 @@ a:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:3px;b
   #art-sheet{margin:auto;width:min(100% - 2rem,560px)}
   .sheet{border-radius:1.35rem;max-height:90dvh}
 }
-@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+@media(prefers-reduced-motion:reduce){#art-sheet[open] .sheet,#art-sheet.is-closing .sheet{animation:none}}

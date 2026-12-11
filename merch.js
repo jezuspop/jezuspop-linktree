@@ -34,9 +34,6 @@ if (dialog && typeof dialog.showModal === "function") {
       document.body.classList.add("sheet-open");
       dialog.showModal();
       dialog.querySelector(".sheet").scrollTop = 0;
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        if (dialog.open && !closing) dialog.classList.add("is-visible");
-      }));
     });
   });
   function finishClose() {
@@ -47,11 +44,16 @@ if (dialog && typeof dialog.showModal === "function") {
   function dismiss() {
     if (!dialog.open || closing) return;
     closing = true;
-    dialog.classList.remove("is-visible");
     if (reduce.matches) finishClose();
-    else timer = setTimeout(finishClose, 260);
+    else {
+      dialog.classList.add("is-closing");
+      timer = setTimeout(finishClose, 170);
+    }
   }
   views.forEach(button => button.addEventListener("click", () => setView(button.dataset.view)));
+  dialog.addEventListener("animationend", event => {
+    if (event.animationName === "sheet-out") finishClose();
+  });
   close.addEventListener("click", dismiss);
   dialog.addEventListener("cancel", event => {event.preventDefault();dismiss();});
   let downOnBackdrop = false;
@@ -60,8 +62,28 @@ if (dialog && typeof dialog.showModal === "function") {
   dialog.addEventListener("close", () => {
     clearTimeout(timer);
     closing = false;
-    dialog.classList.remove("is-visible");
+    dialog.classList.remove("is-closing");
     document.body.classList.remove("sheet-open");
     opener?.focus({preventScroll:true});
   });
+}
+
+// Warm the two shared artwork images after the main gallery has loaded.
+if (!navigator.connection?.saveData && !/2g/.test(navigator.connection?.effectiveType || "")) {
+  const artwork = [...new Set([...document.querySelectorAll("[data-art]")].map(el => el.dataset.art))];
+  const warm = () => {
+    for (const src of artwork) {
+      const asset = new Image();
+      asset.fetchPriority = "low";
+      asset.decoding = "async";
+      asset.src = src;
+      asset.decode?.().catch(() => {});
+    }
+  };
+  const scheduleWarm = () => {
+    if (typeof requestIdleCallback === "function") requestIdleCallback(warm, {timeout:1000});
+    else setTimeout(warm, 160);
+  };
+  if (document.readyState === "complete") scheduleWarm();
+  else window.addEventListener("load", scheduleWarm, {once:true});
 }
