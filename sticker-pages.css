@@ -17,8 +17,7 @@
   .sticker-page .page-enter{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
   .sticker-content{flex:1;display:grid;align-items:center}
   .sticker-content-body{padding:.7rem 0 2rem}
-  .about-page .sticker-content{grid-template-rows:minmax(0,1fr) auto minmax(0,3fr)}
-  .about-page .sticker-content-body{grid-row:2}
+  .about-page .sticker-content-body{padding-bottom:clamp(2rem,32svh,17rem)}
   .about-page .sticker-panel{width:calc(100% - 12px);margin:0 auto 18px;padding:clamp(1.35rem,6.5vw,2.1rem)}
   .about-page .sticker-panel p{font-size:clamp(1.2rem,5.5vw,1.75rem)}
   .music-page .sticker-content-body{padding-bottom:clamp(1.8rem,7svh,4.5rem)}
