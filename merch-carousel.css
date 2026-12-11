@@ -1,0 +1,18 @@
+.showcase{width:min(100%,35rem);margin-inline:auto;text-align:center;padding-bottom:1rem}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.shirt-track{position:relative;display:flex;list-style:none;padding:0;margin:-.25rem 0 -.4rem;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:none;background:transparent}
+.shirt-track::-webkit-scrollbar{display:none}
+.shirt-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center}
+.shirt-slide img{width:100%;max-width:min(100%,33rem);height:auto;display:block;user-select:none;-webkit-user-drag:none;transform:rotate(-2deg)}
+.shirt-slide:nth-child(even) img{transform:rotate(2deg)}
+.shop-link{background:#fff;min-width:10.5rem;position:relative}
+.shop-link:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.slide-dots{display:flex;justify-content:center;margin:.45rem auto 0}
+.slide-dots[hidden]{display:none}
+.slide-dots button{display:grid;place-items:center;width:44px;height:44px;padding:0;color:var(--ink);border:0;background:none;cursor:pointer;touch-action:manipulation;border-radius:50%}
+.slide-dots span{width:.64rem;height:.64rem;border:2px solid currentColor;border-radius:50%;background:transparent}
+.slide-dots button[aria-current] span{background:currentColor}
+.shirt-track:focus-visible{outline:2px dashed var(--ink);outline-offset:-4px}
+@media(min-width:721px){
+  .shirt-slide img{max-width:min(100%,max(19rem,56svh),33rem)}
+}
