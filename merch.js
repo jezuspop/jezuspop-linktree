@@ -9,6 +9,14 @@ if (dialog && typeof dialog.showModal === "function") {
   const buy = dialog.querySelector(".sheet-buy");
   const views = [...dialog.querySelectorAll("[data-view]")];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const artAssets = new Map();
+  function fetchArt(src) {
+    if (artAssets.has(src)) return;
+    const asset = new Image();
+    asset.fetchPriority = "low";
+    asset.src = src;
+    artAssets.set(src, asset);
+  }
   let product, opener, closing = false, timer;
   function setView(view) {
     if (!product) return;
@@ -22,12 +30,17 @@ if (dialog && typeof dialog.showModal === "function") {
   document.querySelectorAll(".product").forEach(card => {
     const button = card.querySelector(".detail-action");
     const name = card.querySelector("h2").textContent;
+    const warm = () => {
+      if (!navigator.connection?.saveData && !/2g/.test(navigator.connection?.effectiveType || "")) fetchArt(card.dataset.art);
+    };
+    button.addEventListener("pointerdown", warm, {once:true, passive:true});
+    button.addEventListener("pointerenter", event => {if (event.pointerType === "mouse") warm();});
     button.setAttribute("aria-label", "View design for " + name);
     button.hidden = false;
     button.addEventListener("click", () => {
       if (dialog.open) return;
       opener = button;
-      product = {name, art:card.dataset.art, front:card.querySelector("image").getAttribute("href")};
+      product = {name, art:card.dataset.art, front:card.dataset.front};
       title.textContent = name;
       buy.href = card.querySelector(".buy").href;
       setView("art");
@@ -44,7 +57,7 @@ if (dialog && typeof dialog.showModal === "function") {
   function dismiss() {
     if (!dialog.open || closing) return;
     closing = true;
-    if (reduce.matches) finishClose();
+    if (reduce.matches || dialog.querySelector(".sheet").getAnimations?.().some(animation => animation.animationName === "sheet-in" && animation.playState === "running")) finishClose();
     else {
       dialog.classList.add("is-closing");
       timer = setTimeout(finishClose, 170);
@@ -66,24 +79,4 @@ if (dialog && typeof dialog.showModal === "function") {
     document.body.classList.remove("sheet-open");
     opener?.focus({preventScroll:true});
   });
-}
-
-// Warm the two shared artwork images after the main gallery has loaded.
-if (!navigator.connection?.saveData && !/2g/.test(navigator.connection?.effectiveType || "")) {
-  const artwork = [...new Set([...document.querySelectorAll("[data-art]")].map(el => el.dataset.art))];
-  const warm = () => {
-    for (const src of artwork) {
-      const asset = new Image();
-      asset.fetchPriority = "low";
-      asset.decoding = "async";
-      asset.src = src;
-      asset.decode?.().catch(() => {});
-    }
-  };
-  const scheduleWarm = () => {
-    if (typeof requestIdleCallback === "function") requestIdleCallback(warm, {timeout:1000});
-    else setTimeout(warm, 160);
-  };
-  if (document.readyState === "complete") scheduleWarm();
-  else window.addEventListener("load", scheduleWarm, {once:true});
 }

@@ -9,36 +9,20 @@
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="merch.css?v=2">
-  <script src="merch.js?v=2" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="merch.css?v=3">
+  <script src="merch.js?v=3" defer></script>
 </head>
 <body>
-  <svg class="filter-defs" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <filter id="sticker-edge" x="-12%" y="-12%" width="124%" height="135%" color-interpolation-filters="sRGB">
-        <feMorphology in="SourceAlpha" operator="dilate" radius="12" result="rimMask"/>
-        <feMorphology in="SourceAlpha" operator="dilate" radius="16" result="outlineMask"/>
-        <feOffset in="outlineMask" dx="10" dy="13" result="shadowMask"/>
-        <feFlood flood-color="#fff7e9" result="paper"/>
-        <feComposite in="paper" in2="rimMask" operator="in" result="rim"/>
-        <feFlood flood-color="#111111" result="ink"/>
-        <feComposite in="ink" in2="outlineMask" operator="in" result="outline"/>
-        <feComposite in="ink" in2="shadowMask" operator="in" result="shadow"/>
-        <feMerge><feMergeNode in="shadow"/><feMergeNode in="outline"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-    </defs>
-  </svg>
   <header class="site-head wrap">
     <a class="home-link" href="./" aria-label="Back to the JezusPOP home page"><span aria-hidden="true">←</span> Home</a>
     <h1>Merch</h1>
   </header>
   <main class="wrap">
     <div class="catalog" aria-label="Merch collection">
-      <article class="product" data-art="images/merch/father-art.png">
-        <svg class="sticker" viewBox="0 0 825 825" aria-hidden="true" focusable="false">
-          <image href="images/merch/father-front.webp" width="825" height="825" filter="url(#sticker-edge)"/>
-        </svg>
+      <article class="product" data-art="images/merch/father-art.png" data-front="images/merch/father-front.webp">
+        <img class="sticker" src="images/merch/father-sticker.webp" width="825" height="825" alt="" decoding="async" fetchpriority="high">
         <h2>God The Father Shirt</h2>
         <p class="price">From $30</p>
         <div class="actions">
@@ -46,10 +30,8 @@
           <a class="action buy" href="https://jezuspop.printful.me/product/unisex-max-heavyweight-short-sleeve">Shop on Printful <span aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <article class="product" data-art="images/merch/father-art.png">
-        <svg class="sticker" viewBox="0 0 825 825" aria-hidden="true" focusable="false">
-          <image href="images/merch/hoodie-front.webp" width="825" height="825" filter="url(#sticker-edge)"/>
-        </svg>
+      <article class="product" data-art="images/merch/father-art.png" data-front="images/merch/hoodie-front.webp">
+        <img class="sticker" src="images/merch/hoodie-sticker.webp" width="825" height="825" alt="" decoding="async" loading="lazy">
         <h2>God The Father Hoodie</h2>
         <p class="price">From $65.50</p>
         <div class="actions">
@@ -57,10 +39,8 @@
           <a class="action buy" href="https://jezuspop.printful.me/product/god-the-father-hoodie">Shop on Printful <span aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <article class="product" data-art="images/merch/paul-art.webp">
-        <svg class="sticker" viewBox="0 0 825 825" aria-hidden="true" focusable="false">
-          <image href="images/merch/paul-front.webp" width="825" height="825" filter="url(#sticker-edge)"/>
-        </svg>
+      <article class="product" data-art="images/merch/paul-art.webp" data-front="images/merch/paul-front.webp">
+        <img class="sticker" src="images/merch/paul-sticker.webp" width="825" height="825" alt="" decoding="async" loading="lazy">
         <h2>Paul and Timmy Shirt</h2>
         <p class="price">From $30</p>
         <div class="actions">

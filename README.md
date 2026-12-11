@@ -58,6 +58,7 @@ jezuspop-site/
 
 - Keep original print files (including 5,000 px artwork, layered files, and production exports) in the JezusPOP Apparel folder or Printful. Never commit those files, even temporarily: this repository and its Pages assets are public.
 - Put only display copies in `images/merch/`. Use the actual Printful mockup for the garment, preferably transparent WebP. Start around 825 px on the long edge and aim for under 100 KB.
+- Bake the sticker outline before uploading so phones don’t have to draw it while scrolling: `python3 tools/bake-sticker.py images/merch/item-front.webp images/merch/item-sticker.webp` (Pillow required). Keep the unoutlined front for the detail panel.
 - For the Artwork view, export a separate copy, usually 900–1,100 px on the long edge. Prefer WebP with transparency if needed. Aim for 250 KB or less, and go smaller where the artwork stays crisp. Make an exception only after checking fine lettering and transparent edges at phone width.
 - Verify the exported dimensions and file size before staging. Open both Front and Artwork at phone width, check that the colors and artwork match the product, and click through to the exact Printful listing. Keep the full-resolution print master untouched.
 - Update the product card, its starting price, and its artwork path in `merch.html` when adding or replacing a listing.
