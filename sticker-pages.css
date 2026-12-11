@@ -1,5 +1,6 @@
 /* Companion pages share the typography, pink canvas and page entry with Merch. */
-.sticker-page main{padding:clamp(.8rem,2.2vw,1.5rem) 0 3rem}
+.sticker-content > h1{margin-inline:auto}
+.sticker-content-body{padding:clamp(.8rem,2.2vw,1.5rem) 0 3rem}
 .sticker-page .home-link{border:2px solid var(--ink);border-radius:.65rem;background:#fff;padding:0 .8rem;box-shadow:3px 3px 0 var(--ink)}
 .sticker-page .home-link:hover{text-decoration:none}
 .sticker-panel{background:#fff;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink)}
@@ -18,3 +19,14 @@
 .stream-sticker .sticker-pressed{opacity:0}
 .stream-sticker:active img:not(.sticker-pressed){opacity:0}
 .stream-sticker:active .sticker-pressed{opacity:1}
+
+@media(max-width:600px){
+  .sticker-page .page-enter{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+  .sticker-content > h1{text-align:center}
+  .sticker-content-body{padding:1rem 0 1.5rem}
+  .about-page .sticker-content{margin-block:auto;padding:1.5rem 0 3rem}
+  .about-page .sticker-panel{width:calc(100% - 12px);margin:0 auto 18px;padding:clamp(1.35rem,6.5vw,2.1rem)}
+  .about-page .sticker-panel p{font-size:clamp(1.2rem,5.5vw,1.75rem)}
+  .music-page .sticker-content{margin-block:auto;padding:clamp(1.1rem,4svh,2.15rem) 0 1rem}
+  .music-page .stream-grid{width:min(75vw,15.5rem);width:min(75vw,15.5rem,max(11rem,31svh));grid-template-columns:minmax(0,1fr);gap:.4rem;margin-inline:auto;padding:0}
+}
