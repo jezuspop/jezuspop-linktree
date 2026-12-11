@@ -42,7 +42,12 @@ if (dialog && typeof dialog.showModal === "function") {
       opener = button;
       product = {name, art:card.dataset.art, front:card.dataset.front};
       title.textContent = name;
-      buy.href = card.querySelector(".buy").href;
+      const listing = card.querySelector(".buy");
+      buy.href = listing.href;
+      for (const attr of ["target", "rel"]) {
+        if (listing.hasAttribute(attr)) buy.setAttribute(attr, listing.getAttribute(attr));
+        else buy.removeAttribute(attr);
+      }
       setView("art");
       document.body.classList.add("sheet-open");
       dialog.showModal();
