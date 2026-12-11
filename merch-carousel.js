@@ -1,6 +1,5 @@
 (() => {
   const track = document.querySelector('.shirt-track');
-  const shop = document.querySelector('.shop-link');
   const controls = document.querySelector('.slide-dots');
   const status = document.querySelector('.slide-status');
   const slides = [...track.children];
@@ -18,9 +17,7 @@
     }, 0);
     if (selected === index) return;
     index = selected;
-    const { name, product } = slides[index].dataset;
-    shop.href = product;
-    shop.setAttribute('aria-label', 'Shop on Printful: ' + name);
+    const { name } = slides[index].dataset;
     dots.forEach((button, i) => {
       if (i === index) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
@@ -72,7 +69,6 @@
     go(target);
   });
   dots.forEach((button, i) => button.addEventListener('click', () => go(i)));
-  shop.addEventListener('click', () => sync(false));
   window.addEventListener('resize', () => sync(false));
   window.addEventListener('pageshow', () => sync(false));
   sync(false);
