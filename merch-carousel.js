@@ -33,30 +33,42 @@
     track.scrollTo({ left: slide.offsetLeft, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   }
 
-  // A touch flick advances exactly one slide, even if it covers only a
-  // small fraction of the card. Keep native vertical scrolling and pinch zoom.
-  if ('PointerEvent' in window) {
-    let swipe = null;
-    track.classList.add('has-swipe');
-    track.addEventListener('pointerdown', event => {
-      if (event.pointerType !== 'touch') return;
-      if (!event.isPrimary) { swipe = null; return; }
-      swipe = { id: event.pointerId, x: event.clientX, y: event.clientY, start: index };
-    }, { passive: true });
-    track.addEventListener('pointerup', event => {
-      if (event.pointerId !== swipe?.id) return;
-      const { x, y, start } = swipe;
-      swipe = null;
-      const dx = event.clientX - x;
-      const dy = event.clientY - y;
-      if (Math.abs(dx) >= 22 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-        go(start + (dx < 0 ? 1 : -1));
-      }
-    }, { passive: true });
-    track.addEventListener('pointercancel', event => {
-      if (event.pointerId === swipe?.id) swipe = null;
-    }, { passive: true });
-  }
+  // Listen to touch events directly: iOS can cancel pointer events when
+  // the browser claims a pan. Only take over clearly horizontal gestures.
+  let swipe = null;
+  const direction = (dx, dy) => {
+    const x = Math.abs(dx), y = Math.abs(dy);
+    if (x >= 8 && x > y * 1.2) return 'horizontal';
+    if (y >= 8 && y >= x) return 'vertical';
+    return null;
+  };
+  track.addEventListener('touchstart', event => {
+    swipe = null;
+    if (event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    swipe = { id: touch.identifier, x: touch.clientX, y: touch.clientY, start: index, axis: null };
+  }, { passive: true });
+  track.addEventListener('touchmove', event => {
+    if (!swipe) return;
+    if (event.touches.length !== 1) { swipe = null; return; }
+    const touch = event.touches[0];
+    if (touch.identifier !== swipe.id) return;
+    swipe.axis ||= direction(touch.clientX - swipe.x, touch.clientY - swipe.y);
+    if (swipe.axis === 'horizontal' && event.cancelable) event.preventDefault();
+  }, { passive: false });
+  track.addEventListener('touchend', event => {
+    if (!swipe) return;
+    const touch = Array.from(event.changedTouches).find(touch => touch.identifier === swipe.id);
+    if (!touch) return;
+    const { x, y, start, axis } = swipe;
+    swipe = null;
+    const dx = touch.clientX - x;
+    const dy = touch.clientY - y;
+    if (Math.abs(dx) >= 18 && (axis || direction(dx, dy)) === 'horizontal') {
+      go(start + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+  track.addEventListener('touchcancel', () => { swipe = null; }, { passive: true });
 
   track.addEventListener('scroll', () => {
     if (frame) return;
