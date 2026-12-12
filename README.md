@@ -59,10 +59,10 @@ jezuspop-site/
 - Keep original print files (including 5,000 px artwork, layered files, and production exports) in the JezusPOP Apparel folder or Printful. Never commit those files, even temporarily: this repository and its Pages assets are public.
 - Put only display copies in `images/merch/`. Use the actual Printful mockup for the garment, preferably transparent WebP. Start around 825 px on the long edge and aim for under 100 KB.
 - Bake the sticker outline before uploading so phones don’t have to draw it while scrolling: `python3 tools/bake-sticker.py images/merch/item-front.webp images/merch/item-sticker.webp` (Pillow required). Verify garment color, artwork and legibility at phone width.
-- The merch page is a small, curated carousel of shirt stickers, not the full catalog. Ask which designs to add or replace; keep hoodies and the rest of the catalog on Printful unless requested otherwise.
-- In `merch.html`, add a `.shirt-slide` with the optimized sticker, the design name in `data-name`, the web-sized, watermarked close-up in `data-art`, the verified exact Printful product URL in `data-shop`, and descriptive image alt text. Add the matching dot button in the same order. No visible product titles or prices.
+- The merch page is a small, curated vertical list of four shirt stickers, not the full catalog. Ask which designs to add or replace; keep hoodies and the rest of the catalog on Printful unless requested otherwise.
+- In `merch.html`, add a `.shirt-card` with the optimized sticker, descriptive image alt text, the design name in `data-name`, and the web-sized watermarked close-up in `data-art`. Add **View Artwork** and **Shop on Printful** underneath, using the verified exact product URL in the shop link. No visible product titles or prices.
 - Bake the repeating brand watermark into each close-up with `python3 tools/watermark-artwork.py /path/to/local-art.png images/merch/item-art-preview.webp`. Do not commit the unmarked artwork or use a removable CSS overlay.
-- Keep the pink background fixed. One short horizontal swipe should advance exactly one shirt; vertical scrolling and pinch zoom should still work. Keep **View Artwork** (opens the current design in a slide-up panel) and one white **Shop on Printful** button with a black shadow below the carousel. Shop on Printful opens the selected shirt in a new tab. A separate View Store button at the bottom opens the full catalog in a new tab. Verify the swipe on an iPhone when available.
+- **View Artwork** opens a slide-up panel; closing it should return to the same shirt. **Shop on Printful** opens the exact shirt in a new tab. The **View Store** button at the bottom opens the full catalog. Test at phone width.
 
 ## License
 

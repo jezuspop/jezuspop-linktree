@@ -1,0 +1,19 @@
+.showcase{width:min(100%,35rem);margin-inline:auto;text-align:center;padding-bottom:1rem}
+.shirt-list{list-style:none;padding:0;margin:-.25rem 0 0;display:grid;gap:clamp(1rem,5vw,2rem)}
+.shirt-card{min-width:0;display:grid;justify-items:center}
+.shirt-card>img{width:calc(100% - 1rem);max-width:min(100%,33rem);height:auto;display:block;user-select:none;-webkit-user-drag:none;transform:rotate(-2deg)}
+.shirt-card:nth-child(even)>img{transform:rotate(2deg)}
+.shirt-actions{display:flex;align-items:center;justify-content:center;gap:.65rem;padding-inline:.6rem;max-width:100%}
+.artwork-link{background:var(--ink);color:#fff}
+.shop-link,.store-link{background:#fff}
+.shirt-actions .action:active,.store-link:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.store-footer{padding:2.25rem .6rem .35rem}
+.store-link{min-width:8rem}
+#art-sheet{margin:auto auto 0}
+#art-sheet .gallery img{max-height:min(70dvh,32rem)}
+@media(min-width:721px){
+  .shirt-card>img{max-width:min(100%,max(19rem,56svh),33rem)}
+}
+@media(max-width:380px){
+  .shirt-actions .action{padding-inline:.5rem;font-size:.92rem;white-space:nowrap}
+}
