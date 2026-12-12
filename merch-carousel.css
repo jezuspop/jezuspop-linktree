@@ -19,3 +19,7 @@
 @media(min-width:721px){
   .shirt-slide img{max-width:min(100%,max(19rem,56svh),33rem)}
 }
+@media(max-width:380px){
+  .carousel-actions{flex-wrap:nowrap}
+  .carousel-actions .action{min-width:0;padding-inline:.5rem;font-size:.92rem;white-space:nowrap}
+}
