@@ -12,8 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="merch.css?v=5">
-  <link rel="stylesheet" href="merch-carousel.css?v=5">
-  <script src="merch-carousel.js?v=5" defer></script>
+  <link rel="stylesheet" href="merch-carousel.css?v=6">
+  <script src="merch-carousel.js?v=6" defer></script>
 </head>
 <body>
   <div class="page-enter">
@@ -24,22 +24,22 @@
     <main class="showcase" aria-label="JezusPOP shirt carousel">
       <p id="swipe-help" class="visually-hidden">Swipe sideways or use the arrow keys or slide controls to browse shirts.</p>
       <ul class="shirt-track" tabindex="0" aria-label="Shirt designs" aria-describedby="swipe-help" id="shirt-track">
-        <li class="shirt-slide" data-name="God The Father" data-art="images/merch/father-art-preview.webp">
+        <li class="shirt-slide" data-name="God The Father" data-shop="https://jezuspop.printful.me/product/god-the-father-shirt" data-art="images/merch/father-art-preview.webp">
           <img src="images/merch/father-washed-sticker.webp" width="825" height="825" alt="God The Father shirt" draggable="false" decoding="async" fetchpriority="high">
         </li>
-        <li class="shirt-slide" data-name="Paul and Timmy" data-art="images/merch/paul-art-preview.webp">
+        <li class="shirt-slide" data-name="Paul and Timmy" data-shop="https://jezuspop.printful.me/product/paul-and-timmy-shirt-6b1bd5047e63c" data-art="images/merch/paul-art-preview.webp">
           <img src="images/merch/paul-washed-sticker.webp" width="825" height="825" alt="Paul and Timmy shirt" draggable="false" decoding="async">
         </li>
-        <li class="shirt-slide" data-name="The Legend of Jezus" data-art="images/merch/legend-art-preview.webp">
+        <li class="shirt-slide" data-name="The Legend of Jezus" data-shop="https://jezuspop.printful.me/product/unisex-garment-dyed-drop-shoulder-t-shirt" data-art="images/merch/legend-art-preview.webp">
           <img src="images/merch/legend-shirt-sticker.webp" width="825" height="825" alt="The Legend of Jezus shirt" draggable="false" decoding="async">
         </li>
-        <li class="shirt-slide" data-name="Vault Jezus" data-art="images/merch/vault-jezus-art-preview.webp">
+        <li class="shirt-slide" data-name="Vault Jezus" data-shop="https://jezuspop.printful.me/product/vault-jezus" data-art="images/merch/vault-jezus-art-preview.webp">
           <img src="images/merch/vault-jezus-shirt-sticker.webp" width="825" height="825" alt="Vault Jezus shirt" draggable="false" decoding="async">
         </li>
       </ul>
       <div class="carousel-actions">
         <button class="action artwork-link" type="button" aria-haspopup="dialog" aria-controls="art-sheet" hidden>View Artwork</button>
-          <a class="action shop-link" href="https://jezuspop.printful.me/" target="_blank" rel="noopener noreferrer">Shop on Printful</a>
+          <a class="action shop-link" href="https://jezuspop.printful.me/product/god-the-father-shirt" target="_blank" rel="noopener noreferrer">Shop on Printful</a>
       </div>
       <div class="slide-dots" role="group" aria-label="Choose a shirt" hidden>
         <button type="button" aria-label="God The Father" aria-controls="shirt-track" aria-current="true"><span aria-hidden="true"></span></button>
@@ -48,6 +48,9 @@
         <button type="button" aria-label="Vault Jezus" aria-controls="shirt-track"><span aria-hidden="true"></span></button>
       </div>
       <p class="visually-hidden slide-status" role="status"></p>
+      <footer class="store-footer">
+        <a class="action store-link" href="https://jezuspop.printful.me/" target="_blank" rel="noopener noreferrer">View Store</a>
+      </footer>
     </main>
   </div>
   <dialog id="art-sheet" aria-labelledby="art-title">

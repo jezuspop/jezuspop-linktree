@@ -6,6 +6,7 @@
   const dots = [...controls.querySelectorAll('button')];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const artButton = document.querySelector('.artwork-link');
+  const shopButton = document.querySelector('.shop-link');
   const dialog = document.querySelector('#art-sheet');
   let index = -1;
   let frame = 0;
@@ -19,7 +20,9 @@
     }, 0);
     if (selected === index) return;
     index = selected;
-    const { name } = slides[index].dataset;
+    const { name, shop } = slides[index].dataset;
+    shopButton.href = shop;
+    shopButton.setAttribute('aria-label', 'Shop on Printful: ' + name);
     artButton.setAttribute('aria-label', 'View artwork for ' + name);
     dots.forEach((button, i) => {
       if (i === index) button.setAttribute('aria-current', 'true');
@@ -88,6 +91,7 @@
   window.addEventListener('pageshow', () => sync(false));
   sync(false);
   controls.hidden = false;
+  shopButton.addEventListener('click', () => sync(false));
 
   if (typeof dialog.showModal === 'function') {
     const sheet = dialog.querySelector('.sheet');

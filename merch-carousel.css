@@ -23,3 +23,7 @@
   .carousel-actions{flex-wrap:nowrap}
   .carousel-actions .action{min-width:0;padding-inline:.5rem;font-size:.92rem;white-space:nowrap}
 }
+
+.store-footer{padding:1.35rem .6rem .35rem}
+.store-link{background:#fff;min-width:8rem}
+.store-link:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
