@@ -5,8 +5,11 @@
 .shirt-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center}
 .shirt-slide img{width:100%;max-width:min(100%,33rem);height:auto;display:block;user-select:none;-webkit-user-drag:none;transform:rotate(-2deg)}
 .shirt-slide:nth-child(even) img{transform:rotate(2deg)}
+.carousel-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.65rem;padding-inline:.6rem}
+.artwork-link{background:var(--ink);color:#fff}
+.artwork-link:active,.shop-link:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+#art-sheet .gallery img{max-height:min(70dvh,32rem)}
 .shop-link{background:#fff;min-width:10.5rem;position:relative}
-.shop-link:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .slide-dots{display:flex;justify-content:center;margin:.45rem auto 0}
 .slide-dots[hidden]{display:none}
 .slide-dots button{display:grid;place-items:center;width:44px;height:44px;padding:0;color:var(--ink);border:0;background:none;cursor:pointer;touch-action:manipulation;border-radius:50%}

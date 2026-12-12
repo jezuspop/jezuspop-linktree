@@ -5,6 +5,8 @@
   const slides = [...track.children];
   const dots = [...controls.querySelectorAll('button')];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const artButton = document.querySelector('.artwork-link');
+  const dialog = document.querySelector('#art-sheet');
   let index = -1;
   let frame = 0;
   let announcement = 0;
@@ -18,6 +20,7 @@
     if (selected === index) return;
     index = selected;
     const { name } = slides[index].dataset;
+    artButton.setAttribute('aria-label', 'View artwork for ' + name);
     dots.forEach((button, i) => {
       if (i === index) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
@@ -85,4 +88,45 @@
   window.addEventListener('pageshow', () => sync(false));
   sync(false);
   controls.hidden = false;
+
+  if (typeof dialog.showModal === 'function') {
+    const sheet = dialog.querySelector('.sheet');
+    const artTitle = dialog.querySelector('#art-title');
+    const artImage = dialog.querySelector('#design-image');
+    let closing = false, closeTimer;
+    artButton.hidden = false;
+    artButton.addEventListener('click', () => {
+      if (dialog.open) return;
+      sync(false);
+      const { name, art } = slides[index].dataset;
+      artTitle.textContent = name;
+      artImage.alt = name + ' artwork close-up';
+      artImage.src = art;
+      dialog.showModal();
+      document.body.classList.add('sheet-open');
+      sheet.scrollTop = 0;
+    });
+    function close() {
+      if (!dialog.open || closing) return;
+      if (reducedMotion.matches) { dialog.close(); return; }
+      closing = true;
+      dialog.classList.add('is-closing');
+      closeTimer = setTimeout(() => dialog.close(), 160);
+    }
+    dialog.querySelector('.close').addEventListener('click', close);
+    dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
+    let downOnBackdrop = false;
+    dialog.addEventListener('pointerdown', event => { downOnBackdrop = event.target === dialog; });
+    dialog.addEventListener('click', event => {
+      if (downOnBackdrop && event.target === dialog) close();
+      downOnBackdrop = false;
+    });
+    dialog.addEventListener('close', () => {
+      clearTimeout(closeTimer);
+      closing = false;
+      dialog.classList.remove('is-closing');
+      document.body.classList.remove('sheet-open');
+      artButton.focus({ preventScroll: true });
+    });
+  }
 })();
